@@ -6,3 +6,10 @@ time,command,solution_sha,outcome
 2026-12-09T11:25:20+07:00,predict C,90c23e815bad,ok
 2026-12-09T11:26:24+07:00,C,90c23e815bad,ok; lần 1; chọn n_init 1 · max_age 30
 2026-12-09T11:26:37+07:00,diagnose tuning,90c23e815bad,ok; cấu hình C
+2026-12-09T11:26:59+07:00,predict D,90c23e815bad,ok
+2026-12-09T11:27:33+07:00,D,90c23e815bad,ok; tuning; reid-50
+2026-12-09T11:28:09+07:00,D,90c23e815bad,ok; tuning; reid-100
+2026-12-09T11:28:45+07:00,D,90c23e815bad,ok; tuning; reid-200
+2026-12-09T11:29:21+07:00,D,90c23e815bad,ok; tuning; reid-600
+2026-12-09T11:30:04+07:00,D --final,90c23e815bad,ok; reid-600
+2026-12-09T11:30:13+07:00,diagnose tuning,90c23e815bad,ok; cấu hình D reid-600
