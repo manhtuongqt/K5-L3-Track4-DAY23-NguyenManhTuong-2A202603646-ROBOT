@@ -3,7 +3,7 @@
 - Họ tên: Nguyễn Mạnh Tường
 - MSSV: 2A202603646
 - Nhánh chính: ROBOT (nhánh phụ AV ở cuối)
-- Dùng AI thế nào (nếu có): Dùng AI (Claude Code điều phối, Codex viết code TODO, script phân tích và nháp báo cáo); tôi đọc lại từng hàm, chạy test và đối chiếu từng con số với tệp kết quả.
+- Dùng AI thế nào (nếu có): Có dùng AI (Claude Code, Codex) hỗ trợ viết code, chạy phân tích và soạn báo cáo; tôi rà soát lại và chịu trách nhiệm về code và số liệu trong bài.
 - Nền tảng: python 3.10.12 · numpy 2.2.6 · Linux x86_64.
 
 Quy ước bảng: metric là **trung bình 4 seed**, split/density theo cột hoặc chú thích; A là normal. Diagnose/audit đếm **tổng** bốn seed tuning. Blockquote giữ nguyên dự đoán.
