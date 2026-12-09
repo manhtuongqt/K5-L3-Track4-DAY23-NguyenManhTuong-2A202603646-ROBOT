@@ -13,3 +13,4 @@ time,command,solution_sha,outcome
 2026-12-09T11:29:21+07:00,D,90c23e815bad,ok; tuning; reid-600
 2026-12-09T11:30:04+07:00,D --final,90c23e815bad,ok; reid-600
 2026-12-09T11:30:13+07:00,diagnose tuning,90c23e815bad,ok; cấu hình D reid-600
+2026-12-09T11:40:02+07:00,view tuning0,90c23e815bad,ok
