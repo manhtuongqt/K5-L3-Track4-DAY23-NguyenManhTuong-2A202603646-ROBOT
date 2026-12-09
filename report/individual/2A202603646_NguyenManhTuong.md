@@ -29,7 +29,7 @@ Một TODO bạn thấy khó nhất, và lỗi đầu tiên bạn mắc ở đó
 | mặc định | q 0.6 · r 0.06 | 0.290 | 0.277 | 2.355 |
 | chọn | q 2.4 · r 0.03 | 0.322 | 0.315 | 3.129 |
 
-- NIS trung bình (các lần update đã ghép) của cấu hình chọn so với 4 (số chiều phép đo): bộ lọc tự tin quá, chưa đủ, hay vừa? Tôi kết luận **gần vừa, hơi thận trọng**: NIS_mean 3.129 (eval, normal, trung bình 4 seed) < 4. Gate IoU ≥ 0.2 và bước ghép cắt đuôi sai lệch lớn, kéo NIS xuống; ghép nhầm lúc người cắt nhau kéo lên. Trong `world.py`, σ tâm ≈ `(0.015h+1)·extra`, σ rộng ≈ `40%·0.03h·extra`, σ cao `0.03h·extra`; R dùng `0.03h` cả bốn chiều, khai báo quá lớn cho chiều rộng khi ít che.
+- NIS trung bình (các lần update đã ghép) của cấu hình chọn so với 4 (số chiều phép đo): bộ lọc tự tin quá, chưa đủ, hay vừa? Tôi kết luận **gần vừa, hơi thận trọng**: NIS_mean 3.129 (eval, normal, trung bình 4 seed), thấp hơn 4 một khoảng 0.871 (3.129 − 4 = −0.871). Gate IoU ≥ 0.2 và bước ghép cắt đuôi sai lệch lớn, kéo NIS xuống; ghép nhầm lúc người cắt nhau kéo lên. Trong `world.py`, σ tâm ≈ `(0.015h+1)·extra`, σ rộng ≈ `40%·0.03h·extra`, σ cao `0.03h·extra`; R dùng `0.03h` cả bốn chiều, khai báo quá lớn cho chiều rộng khi ít che.
 - So hai ô của lưới A có cùng tỉ lệ q / r (hoặc σa / σR): HOTA và NIS có thay đổi không? Giải thích. Ba nhóm tuning, normal, trung bình 4 seed:
 
 | các ô cùng q/r (theo thứ tự) | HOTA tuning normal | NIS_mean tuning normal |
@@ -89,7 +89,7 @@ Bảng `diagnose` (tổng 4 seed tuning, các cột swap_0gap / gap_2_29 / reent
 | trước D (cấu hình C, commit 5d4cc2d) | 374 | 22 | 166 | 186 | 255 | 48 |
 | cuối (D reid-600, results/diagnose_tuning.csv) | 262 | 22 | 166 | 74 | 148 | 35 |
 
-- Loại đổi ID nhiều nhất và giải thích: Cuối D nhiều nhất là `gap_2_29`: cột/người che làm mất hoặc hạ điểm detection; coast CV làm box lệch, detection bị giành. Re-ID chỉ cứu track đã xoá, không cứu khoảng ngắn.
+- Loại đổi ID nhiều nhất và giải thích: Cuối D nhiều nhất là `gap_2_29`: cột/người che làm mất hoặc hạ điểm detection; coast CV làm box lệch, detection bị giành. Re-ID chỉ cứu track đã xoá, không cứu khoảng ngắn. Cờ ngữ cảnh hay đi kèm nhất là `while_turning`: 148/262 lần đổi ID (tổng 4 seed tuning); trong riêng nhóm `gap_2_29` là 75/166, còn `lookalike` 25/166 (đếm từ `results/diagnose_tuning_events.csv`, nhóm theo `gap_frames` như `diagnose`: ≤ 1, 2–29, ≥ 30). Khi robot quay, người dễ bị cột che hoặc ra mép ảnh, và CMC chỉ dời tâm box nên box dự đoán vẫn lệch.
 - Một ví dụ cụ thể (seed, giây, ID cũ → ID mới) xem trong trình xem, kèm ảnh nếu có: seed 208899, 37.7 s, person 25, #26 → #37, gap 2 khung, lookalike=True, turning=False. Ảnh có nhóm box chồng giữa: trước #26, #37 cạnh nhau; sau #26 mất, #37 ở người 25.
 
 Khung 375, trước sự kiện:
