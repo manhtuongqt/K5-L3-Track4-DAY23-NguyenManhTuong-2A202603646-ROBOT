@@ -8,6 +8,21 @@
 
 Quy ước bảng: metric là **trung bình 4 seed**, split/density theo cột hoặc chú thích; A là normal. Diagnose/audit đếm **tổng** bốn seed tuning. Blockquote giữ nguyên dự đoán.
 
+## Đối chiếu rubric (chỉ mục bằng chứng)
+
+| Mục rubric | Ở đâu trong bài |
+|---|---|
+| 1. TODO qua test (30) | Mục 1: `27 passed`; `src/robot/robot_lab/solution.py` |
+| 2. Thí nghiệm A, B, C (15) | Mục 2, 3, 4: dự đoán chép nguyên văn từ `results.json`, bảng số, đối chiếu đúng/sai từng ý; thứ tự predict → chạy trong `src/robot/results/runs.csv` |
+| 3. Thí nghiệm D (15) | Mục 6: giả thuyết ghi trước lần chạy D đầu tiên; một khoá `reid_memory`; 4 lần thử chỉ trên tuning (`results/D_tuning.csv`); `D --final` một lần, eval normal và dense (`results/D.csv`); bằng chứng `diagnose` trước/sau |
+| 4. Báo cáo · Bộ lọc (8) | Mục 2: Q, R chọn thế nào; NIS 3.129 so với 4; ảnh hưởng của gate và ghép cặp; ba nhóm ô cùng tỉ lệ q/r |
+| 4. Báo cáo · Liên kết (8) | Mục 3: bậc tăng nhiều nhất trên eval và cơ chế; Hungarian so với greedy; kết luận ở dense |
+| 4. Báo cáo · Lỗi còn lại (8) | Mục 5: bảng `diagnose`, nhóm khoảng mất dấu và cờ ngữ cảnh, ví dụ seed 208899 / 37.7 s / #26 → #37 kèm ảnh trình xem, thông tin còn thiếu |
+| 4. Báo cáo · Metric (6) | Mục 7: MOTA tăng trong khi HOTA, IDF1 giảm, và vì sao |
+| 5. Tái lập (10) | `python verify.py --mssv 2A202603646 --rerun`: 0 FAIL ở cả `src/robot/` và `src/av/` |
+| Bonus Robot (+10) | Mục 8: `reid_lookup` qua test, bật `reid_memory` trong D, IDSW / IDF1 / HOTA, soi cặp người mặc giống nhau |
+| Nhánh phụ AV (+10) | `# Nhánh phụ` cuối bài: mục 2–5 và D của AV; đoạn "So sánh hai nhánh" có số của cả hai nhánh |
+
 ## 1. TODO
 
 Kết quả `python -m pytest -q tests` (dán dòng cuối):
